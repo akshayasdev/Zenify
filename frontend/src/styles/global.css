@@ -1,0 +1,276 @@
+/* ===============================
+   GLOBAL RESET
+================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+    "Helvetica Neue", sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ===============================
+   CSS VARIABLES
+================================ */
+
+:root {
+  --accent: #1678c8;
+  --accent-hover: #2593eb;
+  --accent-soft: rgba(22, 120, 200, 0.35);
+  --accent-ink: #081019;
+
+  --text-primary: #ffffff;
+  --text-secondary: #9ec2e5;
+
+  --bg-dark: #00061a;
+  --bg-surface: #000d2f;
+  --bg-surface-2: #03153f;
+  --line: #163d76;
+
+  --app-radial: radial-gradient(
+    1000px 420px at 20% -10%,
+    rgba(15, 63, 134, 0.35) 0%,
+    transparent 64%
+  );
+  --app-linear: linear-gradient(180deg, #00103b 0%, #00061a 46%, #000612 100%);
+  --root-radial: radial-gradient(
+    900px 360px at 12% -10%,
+    rgba(15, 63, 134, 0.45) 0%,
+    transparent 62%
+  );
+  --root-linear: linear-gradient(180deg, #00103b 0%, #00061a 45%, #000612 100%);
+  --shell-linear: linear-gradient(180deg, #00103a 0%, #000b2f 100%);
+  --shell-border: #123a74;
+  --chip-bg: #0a2a62;
+  --chip-hover: #123b7c;
+  --chip-text: #d3e9ff;
+  --search-icon: #9ec2e5;
+  --panel-bg: color-mix(in srgb, var(--chip-bg) 42%, #020207 58%);
+  --panel-bg-soft: color-mix(in srgb, var(--chip-bg) 30%, #03040a 70%);
+  --range-track: #dce4ee;
+  --range-thumb-border: #bcdfff;
+  --danger: #f87171;
+  --link: #227cc5;
+
+  /* Audio reactive equalizer */
+  --eq-level: 20px;
+}
+
+/* ===============================
+   DARK THEME 🌑
+================================ */
+
+body.dark {
+  background:
+    radial-gradient(1100px 450px at 18% -10%, #0f3f86 0%, transparent 65%),
+    linear-gradient(180deg, #00103b 0%, var(--bg-dark) 45%, #000612 100%);
+  --app-radial: radial-gradient(
+    1000px 420px at 20% -10%,
+    rgba(15, 63, 134, 0.35) 0%,
+    transparent 64%
+  );
+  --app-linear: linear-gradient(180deg, #00103b 0%, #00061a 46%, #000612 100%);
+  --root-radial: radial-gradient(
+    900px 360px at 12% -10%,
+    rgba(15, 63, 134, 0.45) 0%,
+    transparent 62%
+  );
+  --root-linear: linear-gradient(180deg, #00103b 0%, #00061a 45%, #000612 100%);
+  --shell-linear: linear-gradient(180deg, #00103a 0%, #000b2f 100%);
+  --shell-border: #123a74;
+  --chip-bg: #0a2a62;
+  --chip-hover: #123b7c;
+  --chip-text: #d3e9ff;
+  --search-icon: #9ec2e5;
+  color: var(--text-primary);
+}
+
+/* ===============================
+   ZEN THEME 🌿
+================================ */
+
+body.zen {
+  background:
+    radial-gradient(1000px 420px at 12% -10%, rgba(26, 153, 108, 0.45) 0%, transparent 62%),
+    linear-gradient(180deg, #072218 0%, #04150e 45%, #020c08 100%);
+  --app-radial: radial-gradient(
+    1000px 420px at 18% -10%,
+    rgba(27, 146, 104, 0.38) 0%,
+    transparent 64%
+  );
+  --app-linear: linear-gradient(180deg, #072218 0%, #04150e 46%, #020c08 100%);
+  --root-radial: radial-gradient(
+    900px 360px at 12% -10%,
+    rgba(31, 173, 122, 0.42) 0%,
+    transparent 62%
+  );
+  --root-linear: linear-gradient(180deg, #08271c 0%, #04150e 45%, #020c08 100%);
+  --shell-linear: linear-gradient(180deg, #0a2f23 0%, #061d15 100%);
+  --shell-border: #1f6148;
+  --chip-bg: #11442f;
+  --chip-hover: #17573e;
+  --chip-text: #d3ffe8;
+  --search-icon: #98dfc0;
+  color: var(--text-primary);
+}
+
+body.sunset {
+  background:
+    radial-gradient(1100px 460px at 18% -10%, rgba(255, 122, 62, 0.38) 0%, transparent 64%),
+    linear-gradient(180deg, #2a1022 0%, #1d0c1b 45%, #120a14 100%);
+  --accent: #ff8a4c;
+  --accent-hover: #ff9d67;
+  --accent-soft: rgba(255, 138, 76, 0.35);
+  --app-radial: radial-gradient(
+    1000px 420px at 20% -10%,
+    rgba(255, 122, 62, 0.32) 0%,
+    transparent 64%
+  );
+  --app-linear: linear-gradient(180deg, #2a1022 0%, #1d0c1b 46%, #120a14 100%);
+  --root-radial: radial-gradient(
+    900px 360px at 12% -10%,
+    rgba(255, 122, 62, 0.38) 0%,
+    transparent 62%
+  );
+  --root-linear: linear-gradient(180deg, #2a1022 0%, #1d0c1b 45%, #120a14 100%);
+  --shell-linear: linear-gradient(180deg, #38162c 0%, #2a1022 100%);
+  --shell-border: #7d3f5c;
+  --chip-bg: #5a2545;
+  --chip-hover: #6f2e53;
+  --chip-text: #ffe9de;
+  --search-icon: #ffc8ab;
+  color: var(--text-primary);
+}
+
+body.ocean {
+  background:
+    radial-gradient(1100px 460px at 18% -10%, rgba(36, 181, 213, 0.38) 0%, transparent 64%),
+    linear-gradient(180deg, #042032 0%, #031724 45%, #020f1b 100%);
+  --accent: #21b7d5;
+  --accent-hover: #53cde3;
+  --accent-soft: rgba(33, 183, 213, 0.35);
+  --app-radial: radial-gradient(
+    1000px 420px at 20% -10%,
+    rgba(36, 181, 213, 0.32) 0%,
+    transparent 64%
+  );
+  --app-linear: linear-gradient(180deg, #042032 0%, #031724 46%, #020f1b 100%);
+  --root-radial: radial-gradient(
+    900px 360px at 12% -10%,
+    rgba(36, 181, 213, 0.38) 0%,
+    transparent 62%
+  );
+  --root-linear: linear-gradient(180deg, #042032 0%, #031724 45%, #020f1b 100%);
+  --shell-linear: linear-gradient(180deg, #063048 0%, #042032 100%);
+  --shell-border: #2a6c84;
+  --chip-bg: #0b3e57;
+  --chip-hover: #11536f;
+  --chip-text: #d9f6ff;
+  --search-icon: #93dcec;
+  color: var(--text-primary);
+}
+
+body.rose {
+  background:
+    radial-gradient(1100px 460px at 18% -10%, rgba(204, 105, 184, 0.34) 0%, transparent 64%),
+    linear-gradient(180deg, #210a20 0%, #170817 45%, #100610 100%);
+  --accent: #cc69b8;
+  --accent-hover: #da84c8;
+  --accent-soft: rgba(204, 105, 184, 0.34);
+  --app-radial: radial-gradient(
+    1000px 420px at 20% -10%,
+    rgba(204, 105, 184, 0.3) 0%,
+    transparent 64%
+  );
+  --app-linear: linear-gradient(180deg, #210a20 0%, #170817 46%, #100610 100%);
+  --root-radial: radial-gradient(
+    900px 360px at 12% -10%,
+    rgba(204, 105, 184, 0.36) 0%,
+    transparent 62%
+  );
+  --root-linear: linear-gradient(180deg, #210a20 0%, #170817 45%, #100610 100%);
+  --shell-linear: linear-gradient(180deg, #2c1130 0%, #210a20 100%);
+  --shell-border: #6d2f70;
+  --chip-bg: #4d1f53;
+  --chip-hover: #60306a;
+  --chip-text: #ffe4fb;
+  --search-icon: #e6b8e0;
+  color: var(--text-primary);
+}
+
+/* ===============================
+   TEXT & LINKS
+================================ */
+
+p {
+  color: var(--text-secondary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ===============================
+   BUTTONS & INPUTS
+================================ */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+input {
+  font-family: inherit;
+}
+
+/* ===============================
+   SCROLLBAR (MODERN)
+================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05163d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-soft);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+#root {
+  min-height: 100vh;
+  background: var(--root-radial), var(--root-linear);
+}
+
+/* ===============================
+   SMOOTH UI TRANSITIONS
+================================ */
+
+.song-card,
+.cover-wrapper,
+.player,
+.sidebar,
+button,
+input {
+  transition: all 0.25s ease;
+}

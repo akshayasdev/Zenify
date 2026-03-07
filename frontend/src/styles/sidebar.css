@@ -1,0 +1,100 @@
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: 240px;
+  height: 100vh;                 /* ✅ FULL HEIGHT */
+  min-height: 100vh;             /* ✅ SAFETY */
+  background: var(--shell-linear);
+  color: white;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--shell-border);
+  position: sticky;              /* ✅ STICKS FULL HEIGHT */
+  top: 0;
+}
+
+/* ===== LOGO ===== */
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 28px;
+  padding-left: 8px;
+}
+
+/* ===== MENU ===== */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ===== LINKS ===== */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: var(--search-icon);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: var(--chip-hover);
+  color: white;
+}
+
+.sidebar-link.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+/* ===== PUSH THEME BUTTON TO BOTTOM ===== */
+.sidebar-theme {
+  margin-top: auto;              /* ✅ THIS PUSHES IT DOWN */
+  padding-top: 24px;
+}
+
+/* ===== THEME BUTTON ===== */
+.theme-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--chip-bg);
+  border: 1px solid var(--shell-border);
+  color: var(--search-icon);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.theme-btn:hover {
+  background: var(--chip-hover);
+  color: var(--text-primary);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 72px;
+    padding: 24px 8px;
+  }
+
+  .logo,
+  .sidebar-link span,
+  .theme-btn span {
+    display: none;
+  }
+
+  .sidebar-link {
+    justify-content: center;
+  }
+}
+

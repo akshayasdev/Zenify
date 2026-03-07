@@ -1,0 +1,151 @@
+.playlist-details {
+  padding: 24px;
+  color: var(--text-primary);
+}
+
+.playlist-loading {
+  color: var(--search-icon);
+  padding: 24px;
+}
+
+.playlist-details-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.playlist-details-header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.playlist-details-header p {
+  margin: 0;
+  color: var(--search-icon);
+}
+
+.playlist-section {
+  margin-top: 18px;
+  background: rgba(2, 6, 23, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.playlist-section h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: var(--chip-text);
+}
+
+.playlist-song-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.8);
+  margin-bottom: 8px;
+}
+
+.playlist-song-row:last-child {
+  margin-bottom: 0;
+}
+
+.playlist-song-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.playlist-song-info[title] {
+  cursor: pointer;
+}
+
+.playlist-song-info[title]:hover .song-title {
+  color: #38bdf8;
+}
+
+.song-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.song-artist {
+  color: var(--search-icon);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.playlist-add-btn,
+.playlist-remove-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.playlist-add-btn {
+  background: var(--accent-hover);
+  color: var(--chip-text);
+}
+
+.playlist-remove-btn {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fda4af;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.playlist-add-btn:disabled,
+.playlist-remove-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.playlist-add-room-btn {
+  padding: 10px 16px;
+  background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.playlist-add-room-btn:hover:not(:disabled) {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+.playlist-add-room-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .playlist-details-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .playlist-add-room-btn {
+    width: 100%;
+  }
+
+  .playlist-song-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .playlist-add-btn,
+  .playlist-remove-btn {
+    width: 100%;
+  }
+}
+

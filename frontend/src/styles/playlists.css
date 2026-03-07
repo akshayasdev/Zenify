@@ -1,0 +1,246 @@
+.playlists-page {
+  padding: 24px;
+}
+
+.spotify-playlists-page {
+  color: var(--text-primary);
+}
+
+.playlists-header h2 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 0.2px;
+}
+
+.playlists-header p {
+  margin: 6px 0 0;
+  color: var(--search-icon);
+}
+
+.playlist-hero-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 14px;
+}
+
+.playlist-create-wrap {
+  margin-top: 18px;
+}
+
+.liked-songs-card {
+  border-radius: 18px;
+  padding: 20px;
+  background: linear-gradient(140deg, var(--accent), #154080, #00103a);
+  box-shadow: 0 16px 35px rgba(22, 120, 200, 0.25);
+}
+
+.liked-songs-card.clickable {
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.liked-songs-card.clickable:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.liked-kicker,
+.create-kicker {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.liked-songs-card h3 {
+  margin: 8px 0 6px;
+  font-size: 26px;
+}
+
+.liked-songs-card p {
+  margin: 0;
+  color: var(--chip-text);
+}
+
+.create-playlist-card {
+  border-radius: 18px;
+  padding: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.95));
+}
+
+.playlist-create-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.playlist-create-form input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  background: rgba(15, 23, 42, 0.8);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.playlist-create-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(22, 120, 200, 0.22);
+}
+
+.playlist-create-form button {
+  border: none;
+  border-radius: 12px;
+  padding: 0 16px;
+  background: linear-gradient(135deg, #0891b2, #2563eb);
+  color: var(--chip-text);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.playlist-create-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.playlist-error {
+  color: #fda4af;
+  margin: 10px 0;
+}
+
+.favorites-panel {
+  margin-top: 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(2, 6, 23, 0.65);
+  padding: 14px;
+}
+
+.favorites-panel-title,
+.playlist-list-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--chip-text);
+}
+
+.playlist-list-title {
+  margin: 18px 0 10px;
+}
+
+.favorites-song-list {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.favorite-song-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.favorite-song-item img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.favorite-song-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.favorite-song-artist {
+  font-size: 12px;
+  color: var(--search-icon);
+}
+
+.playlist-empty {
+  color: var(--search-icon);
+  margin: 10px 0 0;
+}
+
+.playlist-card {
+  padding: 14px;
+  margin: 10px 0;
+  background: rgba(2, 6, 23, 0.74);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.playlist-card:hover {
+  background: rgba(15, 23, 42, 0.94);
+  transform: translateY(-2px);
+}
+
+.playlist-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.playlist-name {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.playlist-count {
+  color: var(--search-icon);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.playlist-card-room-btn {
+  padding: 8px 12px;
+  background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.playlist-card-room-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+.playlist-card-room-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .playlist-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .playlist-create-form {
+    flex-direction: column;
+  }
+
+  .playlist-create-form button {
+    height: 42px;
+  }
+}
+

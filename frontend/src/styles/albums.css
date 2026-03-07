@@ -1,0 +1,119 @@
+.albums-page {
+  padding: 24px;
+  color: var(--text-primary);
+}
+
+.albums-header h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.albums-header p {
+  margin: 8px 0 16px;
+  color: var(--search-icon);
+}
+
+.albums-form {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 120px 1.4fr auto;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.albums-form input {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--text-primary);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.albums-form button {
+  border: none;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-weight: 700;
+  color: var(--chip-text);
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+}
+
+.albums-error {
+  color: #fda4af;
+  margin: 4px 0 12px;
+}
+
+.albums-empty {
+  color: var(--search-icon);
+}
+
+.albums-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.album-card {
+  position: relative;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(2, 6, 23, 0.74);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.album-card:hover {
+  transform: translateY(-2px);
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.album-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.album-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  border: 1px solid rgba(59, 130, 246, 0.75);
+  border-radius: 999px;
+  background: rgba(7, 28, 63, 0.88);
+  color: #bfdbfe;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding: 5px 8px;
+}
+
+.album-name {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.album-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--search-icon);
+}
+
+@media (max-width: 1000px) {
+  .albums-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .albums-form button {
+    height: 42px;
+  }
+}
+
+@media (max-width: 600px) {
+  .albums-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+
